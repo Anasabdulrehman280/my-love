@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey My Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px
+        }
+
+        .page.active {
+            display: flex
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1
+        }
+
+        .card {
+            background: rgba(0, 0, 0, .6);
+            border: 1px solid rgba(255, 0, 60, .4);
+            box-shadow: 0 0 25px rgba(160, 0, 40, .8);
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 850px
+        }
+
+        .card h1 {
+            font-size: 42px;
+            color: #ff3355;
+            text-shadow: 0 0 15px #8b001c
+        }
+
+        .card h2 {
+            margin-top: 10px;
+            font-weight: 500
+        }
+
+        .card p {
+            margin-top: 18px;
+            line-height: 1.8;
+            font-size: 17px;
+            color: #ffd6dc
+        }
+
+        .btns {
+            margin-top: 30px
+        }
+
+        button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #7a001c, #ff3355);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 60, .8);
+            margin: 10px
+        }
+
+        small {
+            display: block;
+            margin-top: 6px;
+            color: #ffb3c0;
+            font-size: 13px
+        }
+
+        .game-box {
+            margin-top: 25px
+        }
+
+        input[type=range] {
+            width: 300px
+        }
+
+        .option {
+            margin: 10px;
+            padding: 12px 20px;
+            border: 1px solid #ff3355;
+            border-radius: 30px;
+            cursor: pointer
+        }
+
+        .option:hover {
+            background: #ff3355
+        }
+
+        .glow-border {
+            border: 2px solid #ff3355;
+            box-shadow: 0 0 40px #ff3355;
+            padding: 40px
+        }
+
+        .letter {
+            background: #120005;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 50px #ff3355;
+            max-width: 900px;
+            max-height: 80vh;
+            overflow-y: auto
+        }
+
+        #gameWrap {
+            width: 340px;
+            height: 480px;
+            border: 2px solid #ff3355;
+            border-radius: 20px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 25px #ff3355;
+        }
+
+        #player {
+            position: absolute;
+            bottom: 10px;
+            left: 150px;
+            font-size: 36px;
+        }
+
+        .fall {
+            position: absolute;
+            font-size: 26px;
+        }
+
+        #bar {
+            width: 100%;
+            height: 14px;
+            background: #33000b;
+            border-radius: 10px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        #fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff0033, #ff6699);
+        }
+
+        .heart {
+            font-size: 24px
+        }
+
+        .bad {
+            font-size: 26px
+        }
+
+        .rock {
+            font-size: 28px
+        }
+
+        .correct {
+            background: #1db954 !important;
+            border-color: #1db954 !important;
+            color: #fff;
+        }
+
+        .wrong {
+            background: #b00020 !important;
+            border-color: #b00020 !important;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="hearts"></canvas>
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="p1">
+        <div class="card">
+            <h1>Hey My Love ❤️</h1>
+            <h2>Welcome</h2>
+            <p>Kesi ho mere Raani 👑, umeed karta hoon theek hi hongi aap InshaAllah. Aaj bohot special din hai, is liye
+                aap ke liye maine koshish ki hai ke isay thora sa khaas banaoon 💖</p>
+            <p><b>Kiya aap mere sath is journey ko aur is choti si koshish ko enjoy karna chahengi? 🥹</b></p>
+            <div class="btns">
+                <button onclick="goGame()">Yes 💕</button>
+                <button onclick="goGame()">Absolutely Yes 💖</button>
+                <small>In par click karne se ek choti si game start hogi</small>
+                <small>Game jeet kar aagay ka surprise unlock hoga 🎁</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2 GAME -->
+    <div class="page" id="p2">
+        <div class="card">
+            <h2>Mere Shehzadi 👑 agar aap is journey ke next level pe jana chahti hain to apko is game ko win karna hoga
+                💕</h2>
+            <p>Is game ke ooper ak love meter hy isko (1 minute) me complete karna hoga💘</p>
+            <div class="game-box">
+                <p id="time">60</p>
+                <div id="gameWrap">
+                    <div id="player">🐻</div>
+                    <div id="bar">
+                        <div id="fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3 WIN -->
+    <div class="page" id="p3">
+        <div class="card">
+            <h1>🐻❤️🐻</h1>
+            <h1>Congratulations!</h1>
+            <p>Tum mere pyaar ki is journey ka ek level pass kar gayi ho 🥹💖 chalo ab next level pe chalte hain.</p>
+            <p>Ab main aapse kuch sawal poochunga jin se mujhe pata chalega ke aap mujhse kitna pyaar karti hain 😌</p>
+            <button onclick="goQuiz()">Next Level 💌</button>
+        </div>
+    </div>
+
+    <!-- PAGE LOSE -->
+    <div class="page" id="pLose">
+        <div class="card">
+            <h1>💔</h1>
+            <h2>Tum haar gaye hoo Jan-E-Man 😔</h2>
+            <p>Kiya tum dubara khelna chahogi?</p>
+            <button onclick="retryGame()">Try Again 🔁</button>
+        </div>
+    </div>
+
+    <!-- PAGE 4 QUIZ -->
+    <div class="page" id="p4">
+        <div class="card" id="quiz"></div>
+    </div>
+
+    <!-- PAGE 5 LETTER -->
+    <!-- PAGE 5 LETTER -->
+    <div class="page" id="p5">
+        <div class="glow-border">
+
+            <h1>Congratulations Mere Piyari Si Shehzadi 👑❤️</h1>
+
+            <p>
+                Mere motu motu si achi Gurya tum saary levels pass kar chuki hoo,
+            </p>
+
+            <p>
+                To tumhary liye ak chota sa ak akhri gift mere taraf sy.
+            </p>
+
+            <button onclick="openLetter()">Open Letter 💌</button>
+
+        </div>
+    </div>
+
+
+    <!-- PAGE 6 LETTER CONTENT -->
+    <div class="page" id="p6">
+        <div class="letter">
+            <h1>Happy Valentine’s Day Meri Raani👸🏻♥️</h1>
+            <p>Mere Piyari Gurya tum meri zindagi ka sab se khoobsurat faisla ho.🥹🫂 Mere SHEHZADI Tum meri har dua ka
+                jawab ho😇,Mere RAANi tum meri har mushkil
+                ka asaan sa hal ho🫠, aur meri piyari Motu Motu tum mere har khushi ka sabab ho🥰🤗</p>
+            <p>Mere Zindagi Main tumhary sath wada karta hoon ke ma tumhari khushi, gham, khafgan, dard, takleef, sakht
+                waqt, chahy jo bhe halaat hoo jese bhe hoo ma har haal mein tumhara sath dunga INSHAALLAH🫂♥️, tumhary
+                sath khara rahunga tumhy support karunga tumhy piyaar dunga tumhara khayal rakhunga INSHAALLAH🫂😘,
+                tumhari izzat, tumhari khamoshi aur tumhari
+                muskurahat sab meri zimmedari hai or INSHAALLAH ma is zimmidari ko khushi sy nibhawnga INSHAALLAH💞🫠
+            </p>
+            <p>Tum sirf meri mohabbat nahi ho mere Jan🥹, tum to mere JAN KE TOOTI🤗, MERE SHEHZADI👸🏻, MERE DUNYA🫀,
+                MERE ZINDAGI🍂, MERA SUKOON🌸, MERE KHUSHI🥳, MERE PIYAARI RAANI🫰, MERE ACHI RAANI🤌, MERE PIYARI
+                GURYA😘, MERE PIYAANI MOTU MOTU GURYA🤗 or MERA SAB KOCH HOO🫰🫂♥️, alfazoo me batany lag gaya to alfaaz
+                khatam ho jayengy lekin tum mere liye kiya hoo wo bayan nahi ho payega Sadqay🕊️🤍</p>
+            <p>Is Valentine pe bas itna kehna chahta hoon ke… <br><b>Main tum se bohot bohot bohot pyaar karta hoon mere
+                    MOTU!
+                    🥹🫂♥️</b></p>
+        </div>
+    </div>
+
+    <script>
+        // HEART BACKGROUND 
+        const c = document.getElementById('hearts'),
+            ctx = c.getContext('2d');
+        let w, h;
+
+        function resize() {
+            w = c.width = innerWidth;
+            h = c.height = innerHeight
+        }
+        resize();
+        window.onresize = resize;
+        let hearts = [];
+        for (let i = 0; i < 60; i++) hearts.push({
+            x: Math.random() * w, y: Math.random() * h,
+            r: Math.random() * 4 + 3, s: Math.random() * 1 + 0.5
+        });
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            hearts.forEach(p => {
+                ctx.fillStyle = '#7a001c';
+                ctx.shadowColor = '#ff3355';
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+                p.y += p.s;
+                if (p.y > h) { p.y = 0; p.x = Math.random() * w }
+            });
+            requestAnimationFrame(draw)
+        }
+        draw();
+
+        function show(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active')
+        }
+
+        // GAME VARIABLES
+        let isGameRunning = false;
+        let gameInterval, fallInterval;
+        let time = 60, progress = 0;
+        const wrap = document.getElementById('gameWrap');
+        const player = document.getElementById('player');
+
+        // PLAYER MOVE
+        let playerSpeed = 10;
+        document.addEventListener('keydown', (e) => {
+            const left = parseInt(player.style.left);
+            if (e.key === 'ArrowLeft') player.style.left = Math.max(0, left - playerSpeed) + 'px';
+            if (e.key === 'ArrowRight') player.style.left = Math.min(wrap.clientWidth - 36, left + playerSpeed) + 'px';
+        });
+
+        // MOUSE MOVE (LEFT / RIGHT)
+        wrap.addEventListener('mousemove', (e) => {
+            if (!isGameRunning) return;
+
+            const rect = wrap.getBoundingClientRect();
+            let x = e.clientX - rect.left - (player.offsetWidth / 2);
+
+            x = Math.max(0, Math.min(wrap.clientWidth - player.offsetWidth, x));
+            player.style.left = x + 'px';
+        });
+
+
+        function goGame() {
+            clearInterval(gameInterval); clearInterval(fallInterval); isGameRunning = false;
+            show('p2');
+            time = 60; progress = 0;
+            document.getElementById('time').innerText = time;
+            document.getElementById('fill').style.width = '0%';
+            wrap.querySelectorAll('.fall').forEach(e => e.remove());
+            player.style.left = (wrap.clientWidth / 2 - 18) + 'px';
+            startGame();
+        }
+
+        function startGame() {
+            if (isGameRunning) return;
+            isGameRunning = true;
+            gameInterval = setInterval(() => {
+                time--;
+                document.getElementById('time').innerText = time;
+                if (time <= 0) gameOver();
+            }, 1000);
+            fallInterval = setInterval(spawnItem, 800);
+        }
+
+        function gameOver() {
+            isGameRunning = false;
+            clearInterval(gameInterval); clearInterval(fallInterval);
+            show('pLose');
+        }
+
+        function spawnItem() {
+            const item = document.createElement('div');
+            const rand = Math.random();
+            let type;
+            if (rand < 0.35) type = 'heart';
+            else if (rand < 0.65) type = 'bad';
+            else type = 'rock';
+
+            item.className = 'fall ' + type;
+            item.innerText = type === 'heart' ? '❤' : type === 'bad' ? '💔' : '🪨';
+            item.style.left = Math.random() * 300 + 'px';
+            item.style.top = '-30px';
+            wrap.appendChild(item);
+            let y = -30;
+
+            const fall = setInterval(() => {
+                const speed = 3 + Math.random() * 2;
+                y += speed;
+                item.style.top = y + 'px';
+                if (checkCollision(item, player)) {
+                    if (type === 'rock') {
+                        player.style.opacity = '0.4';
+                        setTimeout(() => player.style.opacity = '1', 400);
+                    }
+                    if (type === 'heart') progress += 7;
+                    else if (type === 'bad') progress -= 18;
+                    else if (type === 'rock') progress -= 35;
+
+                    progress = Math.max(0, Math.min(100, progress));
+                    document.getElementById('fill').style.width = progress + '%';
+                    clearInterval(fall);
+                    item.remove();
+
+                    if (progress >= 100) {
+                        isGameRunning = false;
+                        clearInterval(gameInterval); clearInterval(fallInterval);
+                        show('p3');
+                    }
+                }
+                if (y > 460) {
+                    clearInterval(fall);
+                    item.remove();
+                }
+            }, 20);
+        }
+
+        function checkCollision(a, b) {
+            const r1 = a.getBoundingClientRect();
+            const r2 = b.getBoundingClientRect();
+            r1.left += 6; r1.right -= 6;
+            return !(r1.right < r2.left || r1.left > r2.right || r1.bottom < r2.top || r1.top > r2.bottom);
+        }
+
+        function retryGame() {
+            goGame();
+        }
+
+        // QUIZ
+        const qs = [
+            { q: 'Hum pehli dafa kahan mile thay?', o: ['Kamra university', 'New city', 'Haripur fast food restaurant', 'Haripur'], a: 3 },
+            { q: 'Inme sy mera Favourite FF konsa hy?', o: ['Tower burger', 'Lasagna', 'Peri peri wings', 'Loaded fries'], a: 3 },
+            { q: 'Hum pehli dafa kab mily thy?', o: ['29 Oct', '19 Oct', '29 Nov', '19 Jan'], a: 0 },
+            { q: 'Are you happy with me?', o: ['Bohot ziyada', 'No', 'Thora thora', 'Yes'], a: 3 }
+        ];
+        let qi = 0;
+
+        function goQuiz() {
+            qi = 0;
+            show('p4');
+            loadQ();
+        }
+
+        function loadQ() {
+            const q = qs[qi];
+            let html = `<h2>${q.q}</h2>`;
+            q.o.forEach((op, i) => {
+                html += `<div class="option" onclick="selectOption(this, ${i})">${op}</div>`;
+
+            });
+            document.getElementById('quiz').innerHTML = html;
+        }
+
+        function selectOption(el, i) {
+            const q = qs[qi];
+            const options = document.querySelectorAll('.option');
+
+            // disable all options
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+
+            // correct option highlight
+            options[q.a].classList.add('correct');
+
+            // agar ghalat click hua
+            if (i !== q.a) {
+                el.classList.add('wrong');
+            }
+
+            // 1 sec baad next question
+            setTimeout(() => {
+                qi++;
+                if (qi < qs.length) loadQ();
+                else show('p5');
+            }, 1000);
+        }
+
+
+        function ans(i) {
+            qi++;
+            if (qi < qs.length) loadQ();
+            else show('p5');
+        }
+
+        function openLetter() {
+            show('p6');
+        }
+    </script>
+</body>
+
+</html>
